@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+PyYAML
+anthropic
+python-multipart
+pydantic[email]

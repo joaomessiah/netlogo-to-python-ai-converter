@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetLogo to Python Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">AI-assisted NetLogo to Python conversion</p>
+      <h1>NetLogo to Python Converter</h1>
+      <p class="subtitle">
+        Convert NetLogo models to Python — as a full NASSA module or a quick standalone script.
+      </p>
+    </section>
+
+    <section class="card">
+
+      <!-- ── Tab bar ─────────────────────────────────── -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab tab--active" data-tab="nassa" role="tab" aria-selected="true">
+          NASSA Module
+        </button>
+        <button class="tab" data-tab="quick" role="tab" aria-selected="false">
+          Quick Convert
+        </button>
+      </div>
+
+      <!-- ── NASSA Module panel ──────────────────────── -->
+      <div id="nassaPanel" class="tab-panel">
+        <form id="convertForm">
+          <label>
+            Full name
+            <input id="fullName" type="text" placeholder="Jane Doe" required />
+          </label>
+
+          <label>
+            Email
+            <input id="email" type="email" placeholder="your@email.com" required />
+          </label>
+
+          <label>
+            NASSA module GitHub link
+            <input
+              id="moduleLink"
+              type="url"
+              placeholder="https://github.com/Archaeology-ABM/NASSA-modules/tree/main/2022-DAEMS-001"
+              required
+            />
+          </label>
+
+          <label>
+            Surname
+            <input id="surname" type="text" placeholder="Doe" required />
+          </label>
+
+          <label>
+            ORCID <span class="label-optional">(optional)</span>
+            <input id="orcid" type="text" placeholder="0000-0000-0000-0000" />
+          </label>
+
+          <button id="submitButton" type="submit">Generate Python implementation</button>
+        </form>
+      </div>
+
+      <!-- ── Quick Convert panel ────────────────────── -->
+      <div id="quickPanel" class="tab-panel hidden">
+        <p class="quick-desc">
+          Upload any <strong>.nlogo</strong> file and get a standalone Python script that
+          replicates the model and displays all outputs — no account or module info needed.
+        </p>
+
+        <form id="quickForm">
+          <!-- Drop zone (visible before a file is chosen) -->
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload .nlogo file">
+            <div class="drop-icon">&#8679;</div>
+            <p class="drop-text">Drag &amp; drop your <strong>.nlogo</strong> file here</p>
+            <p class="drop-sub">or <span class="drop-browse">browse files</span></p>
+            <input id="fileInput" type="file" accept=".nlogo" aria-hidden="true" />
+          </div>
+
+          <!-- File chip (visible after a file is chosen) -->
+          <div id="fileChip" class="file-chip hidden">
+            <span class="file-chip-icon">&#128196;</span>
+            <span id="fileName" class="file-chip-name"></span>
+            <button type="button" id="clearFile" class="file-chip-clear" aria-label="Remove file">&#10005;</button>
+          </div>
+
+          <button id="quickSubmitButton" type="submit" disabled>Convert to Python</button>
+        </form>
+      </div>
+
+      <!-- ── Shared: log, status, download ──────────── -->
+      <div id="logPanel" class="log-panel hidden">
+        <div class="log-header">
+          <span class="log-title">Generation Log</span>
+          <div class="log-header-right">
+            <span id="logStatusText" class="log-status-text">Running…</span>
+            <span id="logHeaderSpinner" class="log-header-spinner"></span>
+          </div>
+        </div>
+        <div id="logBody" class="log-body"></div>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+      <a id="downloadLink" class="download hidden" href="#">Download</a>
+    </section>
+
+    <section class="notes">
+      <h2>Important</h2>
+      <p>
+        This tool creates an AI-assisted first version. Human review is required before
+        submitting to the official NASSA modules repository.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 56px 0;
+}
+
+/* ── Hero ───────────────────────────────────────────────── */
+
+.hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: #4c63d2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.subtitle {
+  max-width: 640px;
+  margin: 18px auto 0;
+  color: #5d6678;
+  font-size: 1.1rem;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 18px 50px rgba(32, 41, 68, 0.08);
+}
+
+/* ── Tab bar ────────────────────────────────────────────── */
+
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  background: #f0f4ff;
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 26px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: #5d6678;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tab--active {
+  background: white;
+  color: #172033;
+  box-shadow: 0 1px 5px rgba(32, 41, 68, 0.13);
+}
+
+.tab:not(.tab--active):hover {
+  color: #172033;
+}
+
+/* ── Forms ──────────────────────────────────────────────── */
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.label-optional {
+  font-weight: 400;
+  color: #8a93a8;
+  font-size: 0.85em;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #d8deea;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+button,
+.download {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 18px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  background: #4c63d2;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Quick Convert panel ────────────────────────────────── */
+
+.quick-desc {
+  margin: 0 0 20px;
+  color: #5d6678;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px dashed #c7d2f7;
+  border-radius: 18px;
+  padding: 44px 24px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  outline: none;
+}
+
+.drop-zone:hover,
+.drop-zone:focus,
+.drop-zone--over {
+  border-color: #4c63d2;
+  background: #f4f6ff;
+}
+
+/* Hide the native file input visually but keep it accessible */
+.drop-zone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drop-icon {
+  font-size: 2.4rem;
+  color: #4c63d2;
+  line-height: 1;
+}
+
+.drop-text {
+  margin: 0;
+  font-size: 1rem;
+  color: #172033;
+}
+
+.drop-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5d6678;
+}
+
+.drop-browse {
+  color: #4c63d2;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* File chip — shown after a file is selected */
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  background: #f0f4ff;
+  border: 1px solid #dce4ff;
+  border-radius: 14px;
+}
+
+.file-chip-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.file-chip-name {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #172033;
+  word-break: break-all;
+}
+
+.file-chip-clear {
+  border: none;
+  background: none;
+  color: #8a93a8;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.file-chip-clear:hover {
+  background: white;
+  color: #172033;
+}
+
+/* ── Status & download ──────────────────────────────────── */
+
+.status {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #27345f;
+  line-height: 1.5;
+}
+
+.status.error {
+  background: #fff0f0;
+  color: #8a1f1f;
+}
+
+.download {
+  display: block;
+  margin-top: 18px;
+}
+
+/* ── Log panel ──────────────────────────────────────────── */
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logLineFadeIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.log-panel {
+  margin-top: 24px;
+  border: 1px solid #dce4ff;
+  border-radius: 18px;
+  overflow: hidden;
+  animation: fadeSlideIn 0.3s ease both;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 18px;
+  background: #f0f4ff;
+  border-bottom: 1px solid #dce4ff;
+}
+
+.log-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #4c63d2;
+}
+
+.log-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-status-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5d6678;
+}
+
+.log-header-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #dce4ff;
+  border-top-color: #4c63d2;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+.log-header-spinner.done {
+  border-color: #16a34a;
+  animation: none;
+}
+
+.log-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 300px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.log-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  animation: logLineFadeIn 0.22s ease both;
+}
+
+.log-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+
+.log-spin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #c7d2f7;
+  border-top-color: #4c63d2;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.log-line--pending .log-text { color: #172033; font-weight: 600; }
+
+.log-line--done .log-icon  { color: #16a34a; font-size: 0.85rem; font-weight: 700; }
+.log-line--done .log-text  { color: #5d6678; }
+
+.log-line--success .log-icon { color: #16a34a; font-size: 0.85rem; font-weight: 700; }
+.log-line--success .log-text { color: #16a34a; font-weight: 700; }
+
+.log-line--error .log-icon { color: #dc2626; }
+.log-line--error .log-text { color: #dc2626; font-weight: 600; }
+
+/* ── Utilities ──────────────────────────────────────────── */
+
+.hidden {
+  display: none;
+}
+
+.notes {
+  margin-top: 28px;
+  color: #5d6678;
+}
