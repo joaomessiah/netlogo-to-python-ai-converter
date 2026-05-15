@@ -16,6 +16,7 @@ A web application that uses Claude AI (Anthropic) to automatically convert NetLo
 Both workflows stream real-time progress to the browser via Server-Sent Events (SSE), showing each generation step as it completes.
 
 ---
+<img width="570" height="842" alt="Screenshot 2026-05-14 222241" src="https://github.com/user-attachments/assets/3737a16c-e8c7-4657-8161-0716a08fe211" />
 
 ## Project Structure
 
